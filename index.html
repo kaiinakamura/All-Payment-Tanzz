@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway - E-Wallet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.8s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        header {
+            background: linear-gradient(to right, #4e54c8, #8f94fb);
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .payment-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .payment-header h2 {
+            color: #4e54c8;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .payment-options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .option {
+            flex-basis: 48%;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border-color: #4e54c8;
+        }
+        
+        .option h3 {
+            color: #4e54c8;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .dana-info, .qris-info {
+            margin-top: 15px;
+        }
+        
+        .dana-info p {
+            background: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            color: #333;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .qris-image {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .qris-image:hover {
+            transform: scale(1.05);
+        }
+        
+        .qris-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .instructions h3 {
+            color: #4e54c8;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-copy {
+            background: #4e54c8;
+            color: white;
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .btn-copy:hover {
+            background: #3a3eb3;
+        }
+        
+        .btn-download {
+            background: #25D366;
+            color: white;
+            flex: 1;
+            margin-left: 10px;
+        }
+        
+        .btn-download:hover {
+            background: #1da851;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .whatsapp-channels {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .whatsapp-channels h3 {
+            color: #25D366;
+            margin-bottom: 15px;
+        }
+        
+        .channel-links {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+        
+        .channel-link {
+            flex-basis: 45%;
+            margin: 10px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .channel-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .channel-link a {
+            color: #4e54c8;
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .channel-link a i {
+            margin-right: 8px;
+            color: #25D366;
+            font-size: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        @media (max-width: 768px) {
+            .payment-options {
+                flex-direction: column;
+            }
+            
+            .option {
+                flex-basis: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .channel-links {
+                flex-direction: column;
+            }
+            
+            .channel-link {
+                flex-basis: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-wallet"></i>
+            </div>
+            <h1>Pembayaran E-Wallet</h1>
+            <p>Lakukan pembayaran dengan mudah melalui DANA atau QRIS</p>
+        </header>
+        
+        <div class="content">
+            <div class="payment-header">
+                <h2>Metode Pembayaran</h2>
+                <p>Pilih metode pembayaran yang paling nyaman untuk Anda</p>
+            </div>
+            
+            <div class="payment-options">
+                <div class="option">
+                    <h3><i class="fas fa-money-bill-wave"></i> DANA</h3>
+                    <div class="dana-info">
+                        <p>085778831065</p>
+                        <p>A/N: tanzz</p>
+                    </div>
+                </div>
+                
+                <div class="option">
+                    <h3><i class="fas fa-qrcode"></i> QRIS All Payment</h3>
+                    <div class="qris-info">
+                        <div class="qris-image">
+                            <img src="https://files.catbox.moe/p87j17.jpg" alt="QR Code">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h3>Cara Pembayaran</h3>
+                <ol>
+                    <li>Salin nomor DANA atau scan QRIS menggunakan aplikasi e-wallet atau banking Anda</li>
+                    <li>Lakukan pembayaran sesuai dengan jumlah tagihan</li>
+                    <li>Simpan bukti pembayaran untuk konfirmasi</li>
+                    <li>Pembayaran akan diverifikasi secara otomatis dalam waktu 5-10 menit</li>
+                </ol>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-copy" onclick="copyDanaNumber()">
+                    <i class="fas fa-copy"></i> Salin No. DANA
+                </button>
+                <button class="btn btn-download" onclick="downloadQRIS()">
+                    <i class="fas fa-download"></i> Download QRIS
+                </button>
+            </div>
+            
+            <div class="whatsapp-channels">
+                <h3><i class="fab fa-whatsapp"></i> Saluran WhatsApp Tanzz</h3>
+                <div class="channel-links">
+                    <div class="channel-link">
+                        <a href="https://whatsapp.com/channel/0029Vb5hispGJP8GC3NeJF24" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Saluran All Stock/Testi
+                        </a>
+                    </div>
+                    <div class="channel-link">
+                        <a href="https://chat.whatsapp.com/EwacnGPt17c5pZh32V7F02" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Market All Game
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Payment Gateway - Tanzz. Semua hak dilindungi.</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification">
+        Nomor DANA berhasil disalin!
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin nomor DANA
+        function copyDanaNumber() {
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = "085778831065";
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextArea);
+            
+            showNotification("Nomor DANA berhasil disalin!");
+        }
+        
+        // Fungsi untuk download QRIS
+        function downloadQRIS() {
+            showNotification("QRIS berhasil didownload!");
+            
+            // Simulasi download (pada implementasi nyata, ini akan mengunduh gambar)
+            const link = document.createElement('a');
+            link.href = 'https://files.catbox.moe/p87j17.jpg';
+            link.download = 'qris-payment-tanzz.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+        
+        // Fungsi untuk menampilkan notifikasi
+        function showNotification(message) {
+            const notification = document.getElementById("notification");
+            notification.textContent = message;
+            notification.classList.add("show");
+            
+            setTimeout(() => {
+                notification.classList.remove("show");
+            }, 3000);
+        }
+        
+        // Animasi smooth saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.option, .instructions, .channel-link');
+            elements.forEach((element, index) => {
+                element.style.animation = `fadeIn 0.5s ease ${index * 0.2}s forwards`;
+                element.style.opacity = 0;
+            });
+        });
+    </script>
+</body>
+</html>
